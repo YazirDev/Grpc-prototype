@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package clima;
+
+service ClimaService {
+  rpc GetClima (ClimaRequest) returns (ClimaResponse);
+}
+
+message ClimaRequest {
+  string ciudad = 1;
+}
+
+message ClimaResponse {
+  string ciudad = 1;
+  float temperatura = 2;
+  string condicion = 3;
+  string humedad = 4;
+}
