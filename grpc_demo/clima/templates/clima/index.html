@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Demo gRPC + Django</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: sans-serif; background: #f5f5f5; display: flex; justify-content: center; padding: 60px 1rem; }
+    .container { background: white; border-radius: 12px; padding: 2rem; width: 100%; max-width: 480px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.4rem; }
+    .subtitle { font-size: 13px; color: #888; margin-bottom: 1.5rem; }
+    .badge-proto { display: inline-block; background: #E6F1FB; color: #185FA5; font-size: 11px; padding: 2px 8px; border-radius: 4px; margin-bottom: 1.5rem; }
+    select { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+    button { width: 100%; padding: 10px; background: #185FA5; color: white; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; }
+    button:hover { background: #0C447C; }
+    .card { margin-top: 1.5rem; border: 1px solid #e5e5e5; border-radius: 10px; padding: 1.2rem 1.5rem; }
+    .ciudad-nombre { font-size: 1rem; color: #888; }
+    .temperatura { font-size: 3rem; font-weight: 300; color: #185FA5; margin: 4px 0; }
+    .condicion { display: inline-block; background: #E6F1FB; color: #185FA5; padding: 4px 12px; border-radius: 6px; font-size: 13px; }
+    .humedad { font-size: 13px; color: #888; margin-top: 8px; }
+    .grpc-note { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #f0f0f0; font-size: 11px; color: #bbb; }
+    .dot { display: inline-block; width: 7px; height: 7px; background: #1D9E75; border-radius: 50%; margin-right: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Consulta de Clima</h1>
+    <p class="subtitle">Demo gRPC + Django — Protocol Buffers sobre HTTP/2</p>
+    <span class="badge-proto">gRPC activo en puerto 50051</span>
+
+    <form method="POST">
+      {% csrf_token %}
+      <select name="ciudad">
+        {% for c in ciudades %}
+          <option value="{{ c }}">{{ c }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Consultar vía gRPC</button>
+    </form>
+
+    {% if resultado %}
+    <div class="card">
+      <div class="ciudad-nombre">{{ resultado.ciudad }}</div>
+      <div class="temperatura">{{ resultado.temperatura }}°C</div>
+      <span class="condicion">{{ resultado.condicion }}</span>
+      <div class="humedad">Humedad: {{ resultado.humedad }}</div>
+      <div class="grpc-note">
+        <span class="dot"></span>
+        Respuesta recibida del servidor gRPC serializada con Protocol Buffers
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>
